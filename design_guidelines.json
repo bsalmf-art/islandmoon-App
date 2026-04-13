@@ -1,0 +1,115 @@
+{
+  "theme": "Dark Purple/Pink",
+  "archetype": "5 (Jewel & Luxury) with Neon Touches",
+  "direction": "RTL",
+  "colors": {
+    "background": {
+      "primary": "#0f0a1e",
+      "secondary": "#1a1235",
+      "overlay": "rgba(15, 10, 30, 0.85)"
+    },
+    "brand": {
+      "primary": "#ec4899",
+      "secondary": "#9333ea",
+      "accent": "#f472b6"
+    },
+    "text": {
+      "primary": "#ffffff",
+      "secondary": "#d8b4fe",
+      "muted": "#a78bfa"
+    },
+    "status": {
+      "correct": "#10b981",
+      "incorrect": "#ef4444",
+      "warning": "#f59e0b",
+      "selected": "#fbbf24"
+    }
+  },
+  "typography": {
+    "fontFamily": "System (Cairo or Tajawal if using expo-google-fonts)",
+    "sizes": {
+      "h1": 32,
+      "h2": 24,
+      "h3": 20,
+      "body": 16,
+      "small": 12
+    },
+    "weights": {
+      "bold": "700",
+      "semiBold": "600",
+      "regular": "400"
+    }
+  },
+  "layout": {
+    "spacing": {
+      "xs": 4,
+      "sm": 8,
+      "md": 16,
+      "lg": 24,
+      "xl": 32,
+      "xxl": 48
+    },
+    "borderRadius": {
+      "sm": 4,
+      "md": 8,
+      "lg": 16,
+      "round": 999
+    }
+  },
+  "components": {
+    "buttons": {
+      "primary": "Use expo-linear-gradient (#ec4899 to #9333ea), borderRadius 24, shadowColor: '#ec4899', shadowOffset: {width: 0, height: 0}, shadowOpacity: 0.8, shadowRadius: 10, elevation: 8. Text is bold and white.",
+      "secondary": "Transparent background, borderWidth 1, borderColor '#9333ea', borderRadius 24. Text color '#d8b4fe'.",
+      "option": "Rounded rectangle (borderRadius 16) with dark purple background. When selected: borderColor '#fbbf24' (Gold) and borderWidth 2. When correct: backgroundColor '#10b981'. When incorrect: backgroundColor '#ef4444'.",
+      "lifeline": "Circular (width/height 50, borderRadius 25), transparent background with '#ec4899' border. Used state: opacity 0.3 and disabled."
+    },
+    "inputs": {
+      "text": "backgroundColor '#1a1235', borderColor '#9333ea', borderWidth 1, borderRadius 12, padding 16, color '#ffffff', textAlign 'right' (RTL)."
+    },
+    "cards": {
+      "default": "backgroundColor 'rgba(26, 18, 53, 0.85)', borderColor '#9333ea', borderWidth 1, borderRadius 16, padding 16."
+    }
+  },
+  "screens": {
+    "Home": {
+      "layout": "Centered ImageBackground. Top: 'من سيربح المليون' Title in glowing text. Middle: TextInput for name. Bottom: Primary Start Game button (ابدأ اللعب), Secondary Rules button. Text must be Right-to-Left.",
+      "elements": ["App Title", "Player Name TextInput", "Start Button", "Rules Toggle Button"]
+    },
+    "Game": {
+      "layout": "Top: Current Score & Category Badge. Middle: The Question Box. Bottom: 2x2 grid of Answer Options (A, B, C, D) and Lifelines row below it. A 'View Prize Ladder' button can open a Modal or Side Drawer.",
+      "elements": ["Question Text", "Category Badge", "Option A, B, C, D", "Confirm Answer Button", "Lifelines (50:50, Phone, Audience)", "Prize Ladder Toggle"]
+    },
+    "Results": {
+      "layout": "Centered layout with celebratory text. Prominent display of Final Score and Level Reached. Primary Play Again button, Secondary Leaderboard button.",
+      "elements": ["Game Over / Victory Title", "Final Score", "Level Reached", "Play Again Button", "Leaderboard Button"]
+    },
+    "Leaderboard": {
+      "layout": "FlatList of top players. Each row shows rank, name, and score. Alternating row background colors or subtle borders.",
+      "elements": ["Leaderboard Title", "Player List (Rank, Name, Score)", "Back to Home Button"]
+    }
+  },
+  "media": {
+    "images": [
+      {
+        "url": "https://images.unsplash.com/photo-1579398707644-ff84b1e6931f?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1ODh8MHwxfHNlYXJjaHwxfHxkYXJrJTIwcHVycGxlJTIwZ2FsYXh5JTIwc3RhcnN8ZW58MHx8fHwxNzc2MDQwMTAwfDA&ixlib=rb-4.1.0&q=85",
+        "category": "background",
+        "description": "Starry night sky with bright purple light. Use as the main ImageBackground for the App."
+      },
+      {
+        "url": "https://images.unsplash.com/photo-1583211913969-6fcadbf730b9?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1ODh8MHwxfHNlYXJjaHwyfHxkYXJrJTIwcHVycGxlJTIwZ2FsYXh5JTIwc3RhcnN8ZW58MHx8fHwxNzc2MDQwMTAwfDA&ixlib=rb-4.1.0&q=85",
+        "category": "background_secondary",
+        "description": "Alternative starry night sky, can be used for the Game Screen or Leaderboard background."
+      }
+    ]
+  },
+  "technical_instructions_for_main_agent": [
+    "This is a React Native Expo application. DO NOT use HTML/Tailwind CSS. Use View, Text, TouchableOpacity, ImageBackground, StyleSheet.create().",
+    "All text content is Arabic. Implement Right-to-Left (RTL) styling. Use flexDirection: 'row-reverse' or text-align: 'right' as needed.",
+    "Use expo-linear-gradient for the glowing buttons and gradient accents.",
+    "Use @expo/vector-icons (Ionicons or MaterialCommunityIcons) for the lifelines (e.g. 50:50, phone, audience) and game rules icons.",
+    "CRITICAL: All interactive and key informational elements MUST include a `testID` attribute (React Native equivalent of data-testid) in kebab-case format. E.g., testID=\"start-game-button\", testID=\"option-A-button\".",
+    "Simulate 'glow' effects using shadowColor, shadowOffset, shadowOpacity, shadowRadius (iOS) and elevation (Android).",
+    "Implement the Prize Ladder as a React Native Modal or a sliding drawer over the Game screen.",
+    "Do not use Shadcn UI. Build custom React Native components based on the design tokens above."
+  ]
+}
